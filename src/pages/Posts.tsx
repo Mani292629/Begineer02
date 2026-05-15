@@ -37,44 +37,44 @@ const Posts = () => {
   }, []);
 
   return (
-    <div className="container">
-      <header className="page-header">
-        <div className="flex justify-center mb-md">
-          <div className="concept-badge-group">
+    <div className="max-w-[1000px] mx-auto px-8 pb-20">
+      <header className="pt-24 pb-16 text-center">
+        <div className="flex justify-center mb-6">
+          <div className="flex items-center gap-3">
             <ConceptBadge concept="state" label="Async State" />
             <ConceptBadge concept="setup" label="API Fetch" />
             <ConceptBadge concept="render" label="Conditional UI" />
           </div>
         </div>
-        <h1 className="page-title">Global Posts</h1>
-        <p className="page-subtitle">
+        <h1 className="bg-gradient-to-r from-white to-[#94a3b8] bg-clip-text text-transparent mb-4 text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight">Global Posts</h1>
+        <p className="text-[#94a3b8] max-w-[600px] mx-auto text-lg">
           Demonstrating API calls, loading indicators, and error handling.
         </p>
       </header>
 
-      <section className="section">
+      <section className="mb-16">
         {/* Concept #4: Loading State */}
         {isLoading && (
-          <div className="empty-state">
-            <div className="navbar__logo mb-md" style={{ margin: '0 auto', animation: 'spin 1s linear infinite' }}>↻</div>
-            <h3 className="empty-state__title">Fetching data...</h3>
-            <p className="empty-state__desc">Connecting to JSONPlaceholder API.</p>
+          <div className="py-24 px-6 text-center flex flex-col items-center">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-500 flex items-center justify-center text-3xl text-white shadow-lg animate-spin mb-8">↻</div>
+            <h3 className="text-2xl font-bold text-white mb-2">Fetching data...</h3>
+            <p className="text-[#94a3b8]">Connecting to JSONPlaceholder API.</p>
           </div>
         )}
 
         {/* Concept #4: Error State */}
         {error && (
-          <div className="empty-state" style={{ borderColor: 'var(--accent-danger)' }}>
-            <div className="empty-state__icon">⚠️</div>
-            <h3 className="empty-state__title" style={{ color: 'var(--accent-danger)' }}>Error</h3>
-            <p className="empty-state__desc mb-md">{error}</p>
+          <div className="py-16 px-6 text-center flex flex-col items-center border border-red-500/20 rounded-3xl bg-red-500/5">
+            <div className="text-5xl mb-6">⚠️</div>
+            <h3 className="text-2xl font-bold text-red-400 mb-2">Error</h3>
+            <p className="text-[#94a3b8] mb-8 max-w-md">{error}</p>
             <Button label="Try Again" onClick={fetchPosts} variant="primary" />
           </div>
         )}
 
         {/* Concept #7: List Rendering */}
         {!isLoading && !error && (
-          <div className="info-grid">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-in fade-in slide-in-from-bottom-4 duration-700">
             {posts.map((post) => (
               <PostCard
                 key={post.id}
@@ -86,13 +86,6 @@ const Posts = () => {
           </div>
         )}
       </section>
-
-      <style>{`
-        @keyframes spin {
-          from { transform: rotate(0deg); }
-          to { transform: rotate(360deg); }
-        }
-      `}</style>
     </div>
   );
 };
